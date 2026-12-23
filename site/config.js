@@ -4,7 +4,7 @@
 window.CONFIG = {
   // null  = modo teste: os links dos 10 sorteios funcionam.
   // 1..10 = trava nesse sorteio: só os links dele funcionam.
-  sorteioOficial: null,
+  sorteioOficial: 1,
 
   // Mensagem de cada pessoa. {nome} e {link} são preenchidos sozinhos.
   mensagem:
