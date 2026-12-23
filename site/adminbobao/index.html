@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Oficina do Papai Noel</title>
+<link rel="icon" href="../icone.svg">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<form id="entrada">
+  <h1>Oficina do Papai Noel</h1>
+  <label for="senha">Senha</label>
+  <input id="senha" type="password" autocomplete="current-password" required autofocus>
+  <button>Entrar</button>
+  <p id="erro" role="alert"></p>
+</form>
+
+<main id="oficina" hidden>
+  <header>
+    <h1>Sorteio do amigo secreto</h1>
+    <p id="estado"></p>
+  </header>
+  <section id="maquina">
+    <output id="visor" aria-live="polite">?</output>
+    <div>
+      <button id="sortear">Sortear</button>
+      <p>ou escolha um dos 10:</p>
+      <div id="opcoes"></div>
+    </div>
+  </section>
+  <details id="travar">
+    <summary>Como oficializar este sorteio</summary>
+    <p>Os links já funcionam. Oficializar faz os links dos outros sorteios pararem de abrir. No arquivo <code>site/config.js</code>, troque a linha e faça o commit na <code>main</code>:</p>
+    <pre id="linha"></pre>
+  </details>
+  <p class="dica">Quer ver o show sem descobrir nada? <a href="../#teste" target="_blank" rel="noopener">Abrir com um nome de mentira</a></p>
+  <section id="mensagens" hidden>
+    <h2><span id="titulo"></span> <span id="placar"></span></h2>
+    <ul id="lista"></ul>
+  </section>
+</main>
+<script src="../config.js"></script>
+<script src="../dados.js"></script>
+<script src="../cripto.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

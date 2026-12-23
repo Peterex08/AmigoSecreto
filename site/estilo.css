@@ -1,0 +1,127 @@
+@font-face { font-family: Bowlby; src: url(fontes/bowlby.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Playball; src: url(fontes/playball.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Rubik; src: url(fontes/rubik.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+
+:root {
+  --noite: #0b1a33; --neve: #eef4ff; --ouro: #ffd873;
+  --amarelo: #ffe600; --vermelho: #e3001b; --verde: #00a651; --preto: #111;
+  --batida: .357s;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--noite); }
+body { font-family: Rubik, system-ui, sans-serif; color: var(--neve); -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+
+#palco, #cenario, #festa, #tela, #clarao { position: fixed; inset: 0; }
+#palco { overflow: hidden; }
+#tela, #clarao { width: 100%; height: 100%; pointer-events: none; }
+#clarao { background: #fff; opacity: 0; }
+
+/* ── noite feliz ── */
+#cenario { background: linear-gradient(#0b1a33, #12294d 45%, #35598f); transform-origin: 50% 88%; }
+#cenario svg { width: 100%; height: 100%; display: block; }
+.janela { animation: vela 3s ease-in-out infinite alternate; }
+@keyframes vela { to { fill: #ffb84d; } }
+#noite { position: absolute; inset: 0 0 auto; padding: max(9vh, 40px) 24px 0; text-align: center; transition: opacity .35s; }
+.abre { font-size: 1.1rem; color: #c9d8f2; }
+h1 { font: 400 clamp(3.2rem, 15vw, 6.5rem)/1.05 Playball, cursive; color: #fff; margin: .1em 0 .2em; text-wrap: balance; }
+#recado { font-size: 1.15rem; line-height: 1.5; max-width: 26ch; margin: 0 auto; text-wrap: balance; }
+#abrir { margin-top: 28px; padding: 15px 30px; border: 0; border-radius: 99px; background: var(--ouro); color: #3b2500; font-weight: 600; font-size: 1.1rem; box-shadow: 0 0 34px #ffd87366; }
+#abrir:hover { background: #ffe49b; }
+#aviso { margin-top: 14px; font-size: .875rem; color: #c9d8f2; }
+
+/* ── contagem ── */
+#numero { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; line-height: 1; }
+[data-cena="3"] #noite, [data-cena="2"] #noite, [data-cena="1"] #noite, [data-cena="festa"] #noite { opacity: 0; visibility: hidden; }
+[data-cena="3"] #numero { font: 400 45vmin Playball, cursive; color: #fff; animation: surge 1s ease-out; }
+[data-cena="2"] #numero { font: 400 70vmin Bowlby, sans-serif; color: var(--vermelho); -webkit-text-stroke: 1.5vmin #fff; paint-order: stroke; animation: treme .09s linear infinite; }
+[data-cena="1"] #numero { font: 400 120vmin Bowlby, sans-serif; color: var(--amarelo); -webkit-text-stroke: 3vmin var(--preto); paint-order: stroke; animation: engole 1s cubic-bezier(.6, 0, 1, .6) forwards; }
+[data-cena="3"] #cenario { transform: scale(1.15); transition: transform 1s ease-in; }
+[data-cena="2"] #cenario { transform: scale(1.7); transition: transform 1s ease-in; filter: saturate(1.6) hue-rotate(-40deg); }
+[data-cena="1"] #cenario { transform: scale(4); transition: transform 1s cubic-bezier(.7, 0, 1, .5); filter: saturate(3) hue-rotate(-140deg) contrast(1.3); }
+[data-cena="2"] #presente, [data-cena="1"] #presente { animation: treme .07s linear infinite; }
+@keyframes surge { from { opacity: 0; transform: scale(.7); } 40% { opacity: 1; } }
+@keyframes engole { from { transform: scale(.5) rotate(-12deg); } to { transform: scale(1.9) rotate(8deg); } }
+@keyframes treme { 0% { transform: translate(1.2vmin, -.8vmin) rotate(1deg); } 25% { transform: translate(-1vmin, 1vmin) rotate(-2deg); } 50% { transform: translate(.8vmin, 1.1vmin); } 75% { transform: translate(-1.2vmin, -1vmin) rotate(2deg); } }
+
+/* ── festa: encarte de supermercado em chamas ── */
+#festa { background: var(--vermelho); }
+#raios { position: absolute; left: 50%; top: 50%; width: 260vmax; height: 260vmax; margin: -130vmax; background: repeating-conic-gradient(#e3001b 0 9deg, #a80014 9deg 18deg); animation: gira 14s linear infinite; }
+@keyframes gira { to { transform: rotate(1turn); } }
+
+#estrela { --tam: min(98vw, 64vh, 720px); position: absolute; left: 50%; top: 53%; width: var(--tam); height: var(--tam); margin: calc(var(--tam) / -2); animation: chega .55s cubic-bezier(.2, 1.9, .4, 1) both; }
+#estrela svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: gira 40s linear infinite reverse; }
+#pontas { fill: var(--amarelo); }
+#pontas2 { fill: var(--preto); }
+#etiqueta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; animation: pulsa calc(var(--batida) * 2) ease-in-out infinite; }
+#tirou { background: var(--preto); color: #fff; font: 400 calc(var(--tam) * .058)/1 Bowlby, sans-serif; text-transform: uppercase; padding: .45em .8em .5em; transform: rotate(-4deg); margin-bottom: .5em; }
+#nome { display: block; font: 400 100px/.95 Bowlby, sans-serif; text-transform: uppercase; color: var(--vermelho); -webkit-text-stroke: .1em #fff; paint-order: stroke; filter: drop-shadow(0 .06em 0 var(--preto)); }
+#apelido { font: 400 calc(var(--tam) * .05)/1 Bowlby, sans-serif; color: var(--preto); margin-top: .7em; }
+#apelido:empty { display: none; }
+@keyframes chega { from { transform: scale(0) rotate(-200deg); } }
+@keyframes pulsa { 50% { transform: scale(1.05) rotate(-1.5deg); } }
+
+#papai { --l: min(62vw, 34vh); position: absolute; left: 50%; top: calc(53% - min(49vw, 32vh, 360px)); width: var(--l); margin-left: calc(var(--l) / -2); transform: translateY(-62%); animation: sobe .7s .35s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+#papai svg, .duende svg { display: block; width: 100%; overflow: visible; }
+#papai > svg { animation: cabecada calc(var(--batida) * 2) ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes sobe { from { transform: translateY(120%); } }
+@keyframes cabecada { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg) translateY(-4%); } }
+.laser { opacity: .85; transform-origin: 108px 128px; animation: varre 1.7s ease-in-out infinite alternate; }
+.laser.l2 { transform-origin: 192px 128px; animation-name: varre2; }
+@keyframes varre { from { transform: rotate(-12deg); } to { transform: rotate(48deg); } }
+@keyframes varre2 { from { transform: rotate(12deg); } to { transform: rotate(-48deg); } }
+
+.duende { position: absolute; bottom: 9vh; width: min(30vw, 21vh); animation: pula calc(var(--batida) * 2) cubic-bezier(.3, 0, .4, 1) infinite; }
+.duende.esq { left: 1vw; }
+.duende.dir { right: 1vw; animation-delay: calc(var(--batida) * -1); }
+.duende.dir svg { transform: scaleX(-1); }
+.boca { animation: berra .25s ease-in-out infinite alternate; transform-origin: 85px 126px; }
+.braco { animation: abana .18s ease-in-out infinite alternate; transform-origin: 52px 160px; }
+.braco.b2 { transform-origin: 118px 160px; }
+@keyframes pula { 0%, 100% { transform: scale(1.08, .92); } 50% { transform: translateY(-9vh) scale(.95, 1.06) rotate(5deg); } }
+@keyframes berra { to { transform: scale(1.25, .6); } }
+@keyframes abana { to { transform: rotate(16deg); } }
+
+.voa { position: absolute; left: 0; top: 0; width: min(30vw, 170px); will-change: transform; }
+.voa svg { display: block; width: 100%; }
+.grito { position: absolute; left: 50%; translate: -50%; width: max-content; max-width: 94vw; padding: .3em .55em .35em; font: 400 clamp(1.2rem, 6.2vw, 2.6rem)/1.05 Bowlby, sans-serif; text-align: center; text-transform: uppercase; }
+.grito.cima { top: 3vh; }
+.grito.baixo { bottom: calc(92px + env(safe-area-inset-bottom)); }
+@media (min-aspect-ratio: 5/4) {
+  .grito { max-width: 28vw; font-size: clamp(1rem, 3.4vw, 3.4rem); }
+  .grito.cima { left: 16vw; top: 12vh; }
+  .grito.baixo { left: 84vw; top: 12vh; bottom: auto; }
+}
+.grito.c0 { background: var(--preto); color: var(--amarelo); }
+.grito.c1 { background: var(--verde); color: var(--preto); }
+.grito.c2 { background: #fff; color: var(--vermelho); }
+
+#controles { position: fixed; inset: auto 0 max(18px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; padding: 0 12px; }
+#controles button { border: 3px solid var(--preto); background: #fff; color: var(--preto); font-weight: 700; padding: 12px 18px; }
+#controles #denovo { background: var(--amarelo); }
+
+/* calmaria depois da música */
+.calma #raios { animation-duration: 60s; }
+.calma #papai > svg, .calma .duende, .calma #etiqueta { animation-duration: 2.4s; }
+.calma .laser { display: none; }
+.calma .boca, .calma .braco { animation-duration: 1.2s; }
+
+/* tela deitada e baixinha: Papai Noel e duendes vão para os lados */
+@media (max-height: 520px) and (orientation: landscape) {
+  #estrela { --tam: min(88vh, 60vw); top: 48%; }
+  #papai { --l: 30vh; left: 14vw; top: 45vh; }
+  .duende { width: 24vh; bottom: 14vh; }
+  .duende.esq { left: 22vw; }
+  #cenario svg { transform: translateY(48%); }
+  #noite { padding-top: 16px; }
+  h1 { font-size: 3rem; }
+  #abrir { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .laser { display: none; }
+  [data-cena="2"] #cenario, [data-cena="1"] #cenario { transform: none; filter: none; }
+}

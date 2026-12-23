@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1a33">
+<meta property="og:title" content="Amigo secreto da família">
+<meta property="og:description" content="Tem um presentinho esperando por você na neve.">
+<title>Amigo secreto da família</title>
+<link rel="icon" href="icone.svg">
+<link rel="preload" href="fontes/bowlby.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-cena="noite">
+<div id="palco">
+  <div id="cenario" aria-hidden="true">
+    <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 610Q190 520 400 590T800 560V800H0Z" fill="#8fa9cf"/>
+      <g fill="#1d3b52"><path d="M250 470l-42 78h20l-34 62h112l-34-62h20z"/><path d="M590 450l-46 84h22l-38 68h124l-38-68h22z"/></g>
+      <g><path d="M478 560h84v58h-84z" fill="#6b3b2a"/><path d="M466 564l54-44 54 44z" fill="#eef4ff"/><path class="janela" d="M494 576h20v20h-20zM528 576h20v20h-20z" fill="#ffd873"/></g>
+      <path d="M0 660Q230 590 430 640T800 630V800H0Z" fill="#e9f1ff"/>
+      <g id="presente"><ellipse cx="400" cy="729" rx="52" ry="9" fill="#b9cbe8"/>
+        <path d="M358 672h84v56h-84z" fill="#c2182b"/><path d="M352 658h96v20h-96z" fill="#de2a3d"/><path d="M392 658h16v70h-16z" fill="#ffd873"/>
+        <path d="M400 658c-34-4-38-34-18-32 12 1 16 18 18 32 2-14 6-31 18-32 20-2 16 28-18 32z" fill="none" stroke="#ffd873" stroke-width="7"/></g>
+    </svg>
+  </div>
+
+  <main id="noite">
+    <p class="abre" id="saudacao">&nbsp;</p>
+    <h1 id="quem">&nbsp;</h1>
+    <p id="recado">&nbsp;</p>
+    <button id="abrir" hidden>Abrir com carinho</button>
+    <p id="aviso" hidden>Ligue o som. Contém barulho e luzes fortes.</p>
+  </main>
+
+  <div id="numero" aria-live="assertive"></div>
+
+  <section id="festa" aria-live="polite" hidden>
+    <div id="raios" aria-hidden="true"></div>
+    <div id="papai" aria-hidden="true"></div>
+    <div class="duende esq" aria-hidden="true"></div>
+    <div class="duende dir" aria-hidden="true"></div>
+    <div id="estrela">
+      <svg viewBox="-100 -100 200 200" aria-hidden="true"><polygon id="pontas2"/><polygon id="pontas"/></svg>
+      <div id="etiqueta"><span id="tirou">Você tirou</span><strong id="nome"></strong><small id="apelido"></small></div>
+    </div>
+    <div id="voadores" aria-hidden="true"></div>
+  </section>
+</div>
+<canvas id="tela" aria-hidden="true"></canvas>
+<div id="clarao" aria-hidden="true"></div>
+<div id="controles" hidden>
+  <button id="denovo">Explodir de novo</button>
+  <button id="mudo" aria-pressed="false">Silenciar</button>
+</div>
+<noscript>Este site precisa de JavaScript para abrir o seu presente.</noscript>
+<script src="config.js"></script>
+<script src="dados.js"></script>
+<script src="cripto.js"></script>
+<script src="arte.js"></script>
+<script src="som.js"></script>
+<script src="show.js"></script>
+</body>
+</html>
